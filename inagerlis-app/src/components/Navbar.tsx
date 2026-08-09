@@ -37,7 +37,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
             }}
         >
             <div
-                className="container"
+                className="container navbar-container"
                 style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -61,8 +61,8 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                         src="/images/logo.png"
                         alt="Inagerlis"
                         style={{
-                            width: '150px',
-                            height: '52px',
+                            width: '185px',
+                            height: '65px',
                             objectFit: 'contain',
                             display: 'block',
                         }}
@@ -318,10 +318,9 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                 }
 
                 @media (max-width: 480px) {
-                    .container {
+                    .navbar-container {
                         height: 64px !important;
                     }
-
                     .mobile-drawer {
                         padding: 1.25rem !important;
                     }

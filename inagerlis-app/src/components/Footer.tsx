@@ -26,32 +26,16 @@ export default function Footer() {
                 >
                     {/* Logo & Slogan */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '320px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <div style={{
-                                width: '32px',
-                                height: '32px',
-                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                                border: '2px solid var(--color-green-accent)',
-                                borderRadius: '8px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontWeight: 'bold',
-                                color: 'var(--color-green-pastel)',
-                                fontSize: '1rem'
-                            }}>
-                                I
-                            </div>
-                            <span style={{
-                                fontFamily: 'var(--font-heading)',
-                                fontSize: '1.25rem',
-                                fontWeight: 800,
-                                letterSpacing: '-0.02em',
-                                color: '#ffffff'
-                            }}>
-                                Inagerlis
-                            </span>
-                        </div>
+                        <img
+                            src="/images/logo.png"
+                            alt="Inagerlis"
+                            style={{
+                                width: '160px',
+                                height: 'auto',
+                                objectFit: 'contain',
+                                filter: 'brightness(0) invert(1)',
+                            }}
+                        />
                         <p style={{ color: '#9ca3af', fontSize: '0.875rem' }}>
                             Desarrollamos soluciones de software a la medida para guiar la transformación tecnológica de tu negocio con total transparencia.
                         </p>
@@ -73,9 +57,10 @@ export default function Footer() {
                             <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--color-green-pastel)' }}>
                                 Contacto
                             </span>
-                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>soporte@inagerlis.com</span>
-                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>sales@inagerlis.com</span>
-                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>Prueba Gratis 1 Mes</span>
+                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>inagerlis.dev69@gmail.com</span>
+                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>+52 237 112 7092</span>
+                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>+52 249 153 7727</span>
+                            <span style={{ fontSize: '0.875rem', color: '#d1d5db' }}>Prueba Gratis 3 Meses</span>
                         </div>
                     </div>
                 </div>
@@ -93,9 +78,8 @@ export default function Footer() {
                     color: '#9ca3af'
                 }}>
                     <span>&copy; {currentYear} Inagerlis. Todos los derechos reservados.</span>
-                    <span>Desarrollado con React + TypeScript + Motion</span>
                 </div>
-            </div>
+            </div >
             <style>{`
         .foot-link:hover {
           color: var(--color-green-accent) !important;
@@ -112,6 +96,6 @@ export default function Footer() {
           }
         }
       `}</style>
-        </footer>
+        </footer >
     );
 }

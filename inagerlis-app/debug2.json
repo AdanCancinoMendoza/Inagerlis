@@ -1,0 +1,34 @@
+{
+  "heroSec": {
+    "tag": "SECTION",
+    "class": "hero-section",
+    "height": 168
+  },
+  "container": {
+    "tag": "DIV",
+    "class": "container",
+    "height": 64
+  },
+  "grid": {
+    "tag": "DIV",
+    "class": "grid-2",
+    "height": 831.828125
+  },
+  "children": [
+    {
+      "tag": "DIV",
+      "class": "",
+      "height": 480.9375
+    },
+    {
+      "tag": "DIV",
+      "class": "",
+      "height": 310.890625
+    }
+  ],
+  "p": {
+    "tag": "P",
+    "class": "",
+    "height": 188.125
+  }
+}

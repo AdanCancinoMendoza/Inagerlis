@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "SECTION",
+    "id": "inicio",
+    "text": "DESARROLLO A LA MEDI",
+    "class": "hero-section",
+    "y": 65,
+    "height": 168,
+    "position": "relative",
+    "display": "block"
+  },
+  {
+    "tag": "SECTION",
+    "id": "crm",
+    "text": "EN DESARROLLO ACTIVO",
+    "class": "",
+    "y": 233,
+    "height": 160,
+    "position": "relative",
+    "display": "block"
+  },
+  {
+    "tag": "H2",
+    "id": "",
+    "text": "Nuestro Propio CRM H",
+    "class": "",
+    "y": 344.449462890625,
+    "height": 53.75,
+    "position": "static",
+    "display": "block"
+  },
+  {
+    "tag": "SECTION",
+    "id": "servicios",
+    "text": "SECTORES CLAVE\nDesar",
+    "class": "",
+    "y": 393,
+    "height": 145,
+    "position": "relative",
+    "display": "block"
+  },
+  {
+    "tag": "H2",
+    "id": "",
+    "text": "Desarrollo de Softwa",
+    "class": "",
+    "y": 459.534912109375,
+    "height": 24.953125,
+    "position": "static",
+    "display": "block"
+  },
+  {
+    "tag": "SECTION",
+    "id": "metodo",
+    "text": "NUESTRAS REGLAS DE O",
+    "class": "",
+    "y": 538,
+    "height": 144,
+    "position": "relative",
+    "display": "block"
+  },
+  {
+    "tag": "H2",
+    "id": "",
+    "text": "La Fórmula Inagerlis",
+    "class": "",
+    "y": 641.449462890625,
+    "height": 23.90625,
+    "position": "static",
+    "display": "block"
+  },
+  {
+    "tag": "SECTION",
+    "id": "contacto",
+    "text": "PONTE EN CONTACTO\n¿L",
+    "class": "",
+    "y": 682,
+    "height": 160,
+    "position": "relative",
+    "display": "block"
+  },
+  {
+    "tag": "H2",
+    "id": "",
+    "text": "¿Listo para iniciar ",
+    "class": "",
+    "y": 774.59375,
+    "height": 49.90625,
+    "position": "static",
+    "display": "block"
+  }
+]

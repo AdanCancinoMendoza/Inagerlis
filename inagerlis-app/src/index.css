@@ -1,24 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import './styles/variables.css';
 
-/* CSS Reset & Variable Application */
-* {
+/* CSS Reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html,
+/* Only the very root prevents horizontal scrollbar appearance */
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.6;
-  scroll-behavior: smooth;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Typography */
@@ -31,28 +37,32 @@ h6 {
   font-family: var(--font-heading);
   color: var(--text-primary);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 h1 {
-  font-size: 3.25rem;
+  font-size: clamp(1.6rem, 5.5vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: 2.25rem;
+  font-size: clamp(1.3rem, 4.5vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
   font-weight: 600;
 }
 
 p {
   color: var(--text-secondary);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 a {
@@ -61,12 +71,21 @@ a {
   transition: var(--transition-fast);
 }
 
+/* Prevent iOS auto-zoom on inputs */
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -75,6 +94,9 @@ a {
   transition: var(--transition-smooth);
   border: 1px solid transparent;
   gap: 0.5rem;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .btn-primary {
@@ -111,66 +133,117 @@ a {
   color: var(--color-green-dark);
 }
 
-/* Layout Utilities */
+/* Container — NO overflow hidden, NO scroll */
 .container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
 }
 
+/* Sections — NO overflow hidden; let content breathe */
 section {
-  padding: 6rem 0;
+  padding: clamp(3rem, 6vw, 5rem) 0;
   position: relative;
+  width: 100%;
+  scroll-margin-top: 80px;
 }
 
+/* Section tag pill */
 .section-tag {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.3rem 0.85rem;
   background-color: var(--color-green-lightest);
   color: var(--color-green-dark);
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: clamp(0.7rem, 2.5vw, 0.82rem);
   border-radius: 9999px;
   border: 1px solid var(--color-green-pastel);
   margin-bottom: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* Custom Grid system */
+/* ===== Two-column responsive grid ===== */
 .grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: row;
   gap: 3rem;
   align-items: center;
+  width: 100%;
 }
 
 .grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-direction: row;
   gap: 2rem;
+  width: 100%;
 }
 
-@media (max-width: 992px) {
+.grid-2>*,
+.grid-3>* {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Visibility helpers */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+
+  section {
+    padding: clamp(3rem, 8vw, 4.5rem) 0;
+    scroll-margin-top: 70px;
+  }
 
   .grid-2,
   .grid-3 {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    flex-direction: column;
+    gap: 2.5rem;
+    align-items: stretch;
   }
 
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  h2 {
-    font-size: 1.75rem;
+  .grid-2>*,
+  .grid-3>* {
+    flex: none;
+    width: 100%;
   }
 }
 
-/* Base styles for Vite structure */
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+}
+
+@media (max-width: 480px) {
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .btn {
+    padding: 0.7rem 1rem;
+    width: 100%;
+  }
+}
+
+/* Vite root */
 #root {
   width: 100%;
   min-height: 100vh;

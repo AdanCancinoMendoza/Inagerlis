@@ -5,6 +5,7 @@ import CustomSolutions from './components/CustomSolutions';
 import MottoCard from './components/MottoCard';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import WhatsAppButton from './components/WhatsAppButton';
 
 function App() {
   const scrollToContact = () => {
@@ -17,7 +18,7 @@ function App() {
   return (
     <>
       <Navbar onContactClick={scrollToContact} />
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main style={{ flex: 1 }}>
         <Hero onContactClick={scrollToContact} />
         <CRMFeature />
         <CustomSolutions />
@@ -25,6 +26,7 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <WhatsAppButton />
     </>
   );
 }

@@ -21,25 +21,25 @@ export default function CRMFeature() {
     ];
 
     return (
-        <section id="crm" style={{ backgroundColor: 'var(--bg-primary)', position: 'relative' }}>
+        <section id="crm" style={{ backgroundColor: 'var(--bg-primary)', position: 'relative', padding: 'clamp(3rem, 7vw, 5rem) 0' }}>
             <div className="container">
                 <div className="grid-2">
                     {/* CRM Info Column */}
                     <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-100px' }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-50px' }}
                         transition={{ duration: 0.6 }}
-                        style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
+                        style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0, maxWidth: '100%' }}
                     >
                         <span className="section-tag" style={{ border: '1px solid #bae6fd', backgroundColor: '#e0f2fe', color: '#0369a1' }}>
                             En Desarrollo Activo
                         </span>
-                        <h2 style={{ fontSize: '2.5rem', marginBottom: '1.25rem', textAlign: 'left' }}>
-                            Nuestro Propio CRM <br />
+                        <h2 style={{ fontSize: 'clamp(1.4rem, 4.5vw, 2.25rem)', marginBottom: '1.25rem', textAlign: 'left', wordBreak: 'break-word', width: '100%' }}>
+                            Nuestro Propio CRM <br className="desktop-only" />
                             <span style={{ color: 'var(--color-green-dark)' }}>Hecho para Crecer</span>
                         </h2>
-                        <p style={{ textAlign: 'left', marginBottom: '2rem', fontSize: '1.05rem' }}>
+                        <p style={{ textAlign: 'left', marginBottom: '2rem', fontSize: '1.05rem', lineHeight: 1.6 }}>
                             Estamos construyendo un CRM intuitivo pensado para eliminar el desorden en la gestión comercial.
                             Si te conviertes en cliente de Inagerlis, podrás probarlo gratis con asesoramiento personalizado y adaptaciones sin costo a tus operaciones diarias.
                         </p>
@@ -54,10 +54,11 @@ export default function CRMFeature() {
                                         alignItems: 'flex-start',
                                         borderLeft: '3px solid var(--color-green-accent)',
                                         paddingLeft: '1rem',
+                                        minWidth: 0
                                     }}
                                 >
                                     <div>
-                                        <h3 style={{ fontSize: '1.1rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                        <h3 style={{ fontSize: '1.05rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                                             {feat.title}
                                             <span style={{
                                                 fontSize: '0.65rem',
@@ -72,7 +73,7 @@ export default function CRMFeature() {
                                                 {feat.badge}
                                             </span>
                                         </h3>
-                                        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                                        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.2rem', lineHeight: 1.5 }}>
                                             {feat.desc}
                                         </p>
                                     </div>
@@ -83,11 +84,11 @@ export default function CRMFeature() {
 
                     {/* Interactive Mock Dashboard Column */}
                     <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, margin: '-100px' }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: '-50px' }}
                         transition={{ duration: 0.7 }}
-                        style={{ width: '100%' }}
+                        style={{ width: '100%', minWidth: 0, maxWidth: '100%' }}
                     >
                         <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
                             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 500 }}>

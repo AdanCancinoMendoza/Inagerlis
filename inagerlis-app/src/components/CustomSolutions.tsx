@@ -72,7 +72,7 @@ export default function CustomSolutions() {
         if (isHovered) return;
         const interval = setInterval(() => {
             handleNext();
-        }, 3500);
+        }, 4000);
         return () => clearInterval(interval);
     }, [currentIndex, isHovered, visibleCols, maxIndex]);
 
@@ -94,8 +94,7 @@ export default function CustomSolutions() {
             style={{
                 backgroundColor: 'var(--bg-secondary)',
                 borderTop: '1px solid var(--border-light)',
-                overflow: 'hidden',
-                padding: '5rem 0'
+                padding: 'clamp(2.5rem, 6vw, 5rem) 0'
             }}
         >
             <div className="container" style={{ position: 'relative' }}>
@@ -105,13 +104,13 @@ export default function CustomSolutions() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={headerVariants}
-                    style={{ textAlign: 'center', marginBottom: '3.5rem', maxWidth: '700px', marginInline: 'auto' }}
+                    style={{ textAlign: 'center', marginBottom: '3rem', maxWidth: '700px', marginInline: 'auto' }}
                 >
                     <span className="section-tag">Sectores Clave</span>
-                    <h2 style={{ fontSize: '2.5rem', marginBottom: '1.25rem' }}>
+                    <h2 style={{ marginBottom: '1.25rem' }}>
                         Desarrollo de Software a la Medida
                     </h2>
-                    <p>
+                    <p style={{ fontSize: '1.05rem', lineHeight: 1.6 }}>
                         Diseñamos sistemas que se adaptan a las reglas específicas de tu negocio.
                         Explora algunas ideas de cómo podemos automatizar las operaciones del sector que manejes.
                     </p>
@@ -124,8 +123,7 @@ export default function CustomSolutions() {
                     style={{
                         position: 'relative',
                         width: '100%',
-                        overflow: 'visible',
-                        marginBottom: '1rem'
+                        marginBottom: '1.5rem'
                     }}
                 >
                     {/* Carousel Viewport Wrapper */}
@@ -146,7 +144,6 @@ export default function CustomSolutions() {
                                         flex: `0 0 ${100 / visibleCols}%`,
                                         padding: '0 0.75rem',
                                         boxSizing: 'border-box',
-                                        height: '100%'
                                     }}
                                 >
                                     <motion.div
@@ -157,7 +154,8 @@ export default function CustomSolutions() {
                                             borderRadius: 'var(--radius-lg)',
                                             display: 'flex',
                                             flexDirection: 'column',
-                                            height: '480px',
+                                            minHeight: '440px',
+                                            height: '100%',
                                             overflow: 'hidden',
                                             boxShadow: 'var(--shadow-sm)',
                                             transition: 'border-color 0.25s ease',
@@ -166,7 +164,7 @@ export default function CustomSolutions() {
                                     >
                                         {/* Card Image Header */}
                                         <div style={{
-                                            height: '200px',
+                                            height: '190px',
                                             width: '100%',
                                             overflow: 'hidden',
                                             backgroundColor: 'var(--color-green-lightest)',
@@ -188,14 +186,14 @@ export default function CustomSolutions() {
 
                                         {/* Card content */}
                                         <div style={{
-                                            padding: '1.75rem 1.5rem',
+                                            padding: '1.5rem',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             flexGrow: 1,
                                             justifyContent: 'space-between'
                                         }}>
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                                                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                                                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                                                     {cat.title}
                                                 </h3>
                                                 <p style={{ fontSize: '0.875rem', lineHeight: '1.5', color: 'var(--text-secondary)' }}>
@@ -229,19 +227,18 @@ export default function CustomSolutions() {
                         </motion.div>
                     </div>
 
-                    {/* Navigation Buttons Overlay */}
+                    {/* Navigation Buttons Overlay Desktop */}
                     {maxIndex > 0 && (
                         <>
-                            {/* Prev button */}
                             <button
                                 onClick={handlePrev}
                                 style={{
                                     position: 'absolute',
                                     top: '50%',
-                                    left: '-56px',
+                                    left: '-24px',
                                     transform: 'translateY(-50%)',
-                                    width: '48px',
-                                    height: '48px',
+                                    width: '44px',
+                                    height: '44px',
                                     borderRadius: '50%',
                                     backgroundColor: '#ffffff',
                                     border: '1.5px solid var(--border-medium)',
@@ -254,24 +251,23 @@ export default function CustomSolutions() {
                                     zIndex: 10,
                                     transition: 'background-color 0.2s, color 0.2s, transform 0.15s',
                                 }}
-                                className="carousel-btn prev-btn"
+                                className="carousel-btn prev-btn desktop-only"
                                 aria-label="Anterior"
                             >
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M15 18l-6-6 6-6" />
                                 </svg>
                             </button>
 
-                            {/* Next button */}
                             <button
                                 onClick={handleNext}
                                 style={{
                                     position: 'absolute',
                                     top: '50%',
-                                    right: '-56px',
+                                    right: '-24px',
                                     transform: 'translateY(-50%)',
-                                    width: '48px',
-                                    height: '48px',
+                                    width: '44px',
+                                    height: '44px',
                                     borderRadius: '50%',
                                     backgroundColor: '#ffffff',
                                     border: '1.5px solid var(--border-medium)',
@@ -284,10 +280,10 @@ export default function CustomSolutions() {
                                     zIndex: 10,
                                     transition: 'background-color 0.2s, color 0.2s, transform 0.15s',
                                 }}
-                                className="carousel-btn next-btn"
+                                className="carousel-btn next-btn desktop-only"
                                 aria-label="Siguiente"
                             >
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M9 18l6-6-6-6" />
                                 </svg>
                             </button>
@@ -295,26 +291,75 @@ export default function CustomSolutions() {
                     )}
                 </div>
 
-                {/* Dots indicator inside the section container */}
+                {/* Controls Bar for Mobile & Dots indicator */}
                 {maxIndex > 0 && (
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '2rem' }}>
-                        {Array.from({ length: maxIndex + 1 }).map((_, dIdx) => (
-                            <button
-                                key={dIdx}
-                                onClick={() => setCurrentIndex(dIdx)}
-                                style={{
-                                    width: '8px',
-                                    height: '8px',
-                                    borderRadius: '50%',
-                                    border: 'none',
-                                    backgroundColor: currentIndex === dIdx ? 'var(--color-green-accent)' : 'var(--border-medium)',
-                                    cursor: 'pointer',
-                                    padding: 0,
-                                    transition: 'background-color 0.2s, transform 0.2s',
-                                    transform: currentIndex === dIdx ? 'scale(1.2)' : 'scale(1)',
-                                }}
-                            />
-                        ))}
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', marginTop: '1.5rem' }}>
+                        {/* Mobile Prev */}
+                        <button
+                            onClick={handlePrev}
+                            style={{
+                                width: '38px',
+                                height: '38px',
+                                borderRadius: '50%',
+                                backgroundColor: '#ffffff',
+                                border: '1px solid var(--border-medium)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                color: 'var(--text-primary)'
+                            }}
+                            className="mobile-only"
+                            aria-label="Anterior"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem' }}>
+                            {Array.from({ length: maxIndex + 1 }).map((_, dIdx) => (
+                                <button
+                                    key={dIdx}
+                                    onClick={() => setCurrentIndex(dIdx)}
+                                    style={{
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        border: 'none',
+                                        backgroundColor: currentIndex === dIdx ? 'var(--color-green-accent)' : 'var(--border-medium)',
+                                        cursor: 'pointer',
+                                        padding: 0,
+                                        transition: 'background-color 0.2s, transform 0.2s',
+                                        transform: currentIndex === dIdx ? 'scale(1.2)' : 'scale(1)',
+                                    }}
+                                    aria-label={`Ir a diapositiva ${dIdx + 1}`}
+                                />
+                            ))}
+                        </div>
+
+                        {/* Mobile Next */}
+                        <button
+                            onClick={handleNext}
+                            style={{
+                                width: '38px',
+                                height: '38px',
+                                borderRadius: '50%',
+                                backgroundColor: '#ffffff',
+                                border: '1px solid var(--border-medium)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                color: 'var(--text-primary)'
+                            }}
+                            className="mobile-only"
+                            aria-label="Siguiente"
+                        >
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
                     </div>
                 )}
             </div>
@@ -324,14 +369,6 @@ export default function CustomSolutions() {
                     background-color: var(--color-green-lightest) !important;
                     color: var(--color-green-dark) !important;
                     transform: translateY(-50%) scale(1.05) !important;
-                }
-                @media (max-width: 1100px) {
-                    .carousel-btn.prev-btn {
-                        left: -5px !important;
-                    }
-                    .carousel-btn.next-btn {
-                        right: -5px !important;
-                    }
                 }
             `}</style>
         </section>
