@@ -58,7 +58,7 @@ export default function Navbar({ onContactClick }: NavbarProps) {
                     }}
                 >
                     <img
-                        src="/images/logo.png"
+                        src="/images/Logo2.png"
                         alt="Inagerlis"
                         style={{
                             width: '185px',
