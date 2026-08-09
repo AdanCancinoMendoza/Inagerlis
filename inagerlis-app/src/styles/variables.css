@@ -1,0 +1,38 @@
+:root {
+  /* Color Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fc;
+  --bg-tertiary: #f0f2f8;
+
+  /* Navy Blue Scale (primary brand) */
+  --color-green-lightest: #eef1f9;
+  --color-green-light: #d0d8ef;
+  --color-green-pastel: #a3b2df;
+  --color-green-accent: #C9A84C;
+  --color-green-dark: #1a2f6e;
+  --color-green-deep: #0d1a40;
+
+  /* Neutral Grays */
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border-light: #e5e9f5;
+  --border-medium: #c8cfdf;
+
+  /* Theme Shadows & Transitions */
+  --shadow-sm: 0 2px 8px rgba(26, 47, 110, 0.05);
+  --shadow-md: 0 8px 24px rgba(26, 47, 110, 0.10);
+  --shadow-lg: 0 16px 40px rgba(26, 47, 110, 0.14);
+
+  /* Layout Sizing & Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Inter', system-ui, sans-serif;
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+
+  /* Borders */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
