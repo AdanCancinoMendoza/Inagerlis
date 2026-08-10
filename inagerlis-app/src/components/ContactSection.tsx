@@ -1,15 +1,34 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { supabase } from '../lib/supabase';
 
 export default function ContactSection() {
     const [formState, setFormState] = useState({
-        name: '', email: '', service: 'software', message: ''
+        name: '', email: '', phone: '', service: 'software', message: ''
     });
     const [submitted, setSubmitted] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
         if (!formState.name || !formState.email) return;
+
+        const { error } = await supabase
+            .from('contact_requests')
+            .insert({
+                name: formState.name,
+                email: formState.email,
+                phone: formState.phone,
+                service: formState.service,
+                message: formState.message,
+            });
+
+        if (error) {
+            console.error('Error al guardar solicitud:', error);
+            alert('Ocurrió un error al enviar tu solicitud.');
+            return;
+        }
+
         setSubmitted(true);
     };
 
@@ -103,6 +122,13 @@ export default function ContactSection() {
                                     </div>
 
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                                        <label htmlFor="phone" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>Número de Teléfono</label>
+                                        <input id="phone" type="tel" value={formState.phone}
+                                            onChange={e => setFormState({ ...formState, phone: e.target.value })}
+                                            placeholder="Ej. +52 55 1234 5678" style={inputStyle} className="form-input" />
+                                    </div>
+
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                                         <label htmlFor="service" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>Servicio de Interés</label>
                                         <select id="service" value={formState.service}
                                             onChange={e => setFormState({ ...formState, service: e.target.value })}
@@ -145,10 +171,10 @@ export default function ContactSection() {
                                     }}>✓</div>
                                     <h4 style={{ fontSize: '1.2rem', color: 'var(--color-green-dark)' }}>¡Mensaje Recibido!</h4>
                                     <p style={{ fontSize: '0.875rem' }}>
-                                        Gracias <strong>{formState.name}</strong>, te contactaremos a <strong>{formState.email}</strong> para agendar tu asesoría.
+                                        Gracias <strong>{formState.name}</strong>, te contactaremos a <strong>{formState.email}</strong>{formState.phone ? <> o al <strong>{formState.phone}</strong></> : ''} para agendar tu asesoría.
                                     </p>
                                     <button
-                                        onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', service: 'software', message: '' }); }}
+                                        onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', phone: '', service: 'software', message: '' }); }}
                                         className="btn btn-outline"
                                         style={{ marginTop: '0.5rem', padding: '0.5rem 1.25rem', fontSize: '0.85rem' }}
                                     >
